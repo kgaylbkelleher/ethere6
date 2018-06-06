@@ -41,30 +41,25 @@ In quiet mode this will return 0 if the transaction to set the resolver is sent 
 		cli.Assert(!offline, quiet, "Offline mode not supported at current with this command")
 		cli.Assert(ensDomain != "", quiet, "--domain is required")
 
-		// Ensure that the name is in a suitable state
-		if ens.Tld(ensDomain) == "eth" && ens.DomainLevel(ensDomain) == 1 {
-			cli.Assert(inState(ensDomain, "Owned"), quiet, fmt.Sprintf("%s not in a suitable state to set a resolver", ensDomain))
-		}
-
 		registryContract, err := ens.RegistryContract(client)
-		cli.ErrCheck(err, quiet, "Cannot obtain ENS registry contract")
+		cli.ErrCheck(err, quiet, "cannot obtain ENS registry contract")
 
 		// Fetch the owner of the name
 		owner, err := registryContract.Owner(nil, ens.NameHash(ensDomain))
-		cli.ErrCheck(err, quiet, "Cannot obtain owner")
-		cli.Assert(bytes.Compare(owner.Bytes(), ens.UnknownAddress.Bytes()) != 0, quiet, fmt.Sprintf("Owner of %s is not set", ensDomain))
+		cli.ErrCheck(err, quiet, "cannot obtain owner")
+		cli.Assert(bytes.Compare(owner.Bytes(), ens.UnknownAddress.Bytes()) != 0, quiet, fmt.Sprintf("owner of %s is not set", ensDomain))
 
 		// Set the resolver from either command-line or default
 		resolverAddress, err := ens.Resolve(client, ensResolverSetResolverStr)
 		if err != nil {
 			resolverAddress, err = ens.PublicResolver(client)
-			cli.ErrCheck(err, quiet, fmt.Sprintf("No public resolver for network id %v", chainID))
+			cli.ErrCheck(err, quiet, fmt.Sprintf("no public resolver for network id %v", chainID))
 		}
 
 		opts, err := generateTxOpts(owner)
-		cli.ErrCheck(err, quiet, "Failed to generate transaction options")
+		cli.ErrCheck(err, quiet, "failed to generate transaction options")
 		tx, err := registryContract.SetResolver(opts, ens.NameHash(ensDomain), resolverAddress)
-		cli.ErrCheck(err, quiet, "Failed to send transaction")
+		cli.ErrCheck(err, quiet, "failed to send transaction")
 		if !quiet {
 			fmt.Println("Transaction ID is", tx.Hash().Hex())
 		}
@@ -75,5 +70,5 @@ func init() {
 	ensResolverCmd.AddCommand(ensResolverSetCmd)
 	ensResolverFlags(ensResolverSetCmd)
 	ensResolverSetCmd.Flags().StringVarP(&ensResolverSetResolverStr, "resolver", "r", "", "The resolver's name or address")
-	addTransactionFlags(ensResolverSetCmd, "Passphrase for the account that owns the domain")
+	addTransactionFlags(ensResolverSetCmd, "passphrase for the account that owns the domain")
 }
