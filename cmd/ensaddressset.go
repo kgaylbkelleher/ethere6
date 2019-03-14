@@ -26,7 +26,7 @@ import (
 
 var ensAddressSetAddressStr string
 
-// ensAddressSetCmd represents the ens resolver set command
+// ensAddressSetCmd represents the ens address set command
 var ensAddressSetCmd = &cobra.Command{
 	Use:   "set",
 	Short: "Set the address of an ENS domain",
@@ -42,25 +42,26 @@ In quiet mode this will return 0 if the transaction to set the address is sent s
 		cli.Assert(ensDomain != "", quiet, "--domain is required")
 
 		registryContract, err := ens.RegistryContract(client)
-		cli.ErrCheck(err, quiet, "cannot obtain ENS registry contract")
+		cli.ErrCheck(err, quiet, "Cannot obtain ENS registry contract")
 
 		// Fetch the owner of the name
 		owner, err := registryContract.Owner(nil, ens.NameHash(ensDomain))
-		cli.ErrCheck(err, quiet, "cannot obtain owner")
+		cli.ErrCheck(err, quiet, "Cannot obtain owner")
 		cli.Assert(bytes.Compare(owner.Bytes(), ens.UnknownAddress.Bytes()) != 0, quiet, fmt.Sprintf("owner of %s is not set", ensDomain))
 
 		// Obtain the address
 		address, err := ens.Resolve(client, ensAddressSetAddressStr)
-		cli.ErrCheck(err, quiet, fmt.Sprintf("invalid name/address %s", ensAddressSetAddressStr))
+		cli.Assert(bytes.Compare(address.Bytes(), ens.UnknownAddress.Bytes()) != 0, quiet, "Invalid address; if you are trying to clear an existing address use \"ens address clear\"")
+		cli.ErrCheck(err, quiet, fmt.Sprintf("Invalid name/address %s", ensAddressSetAddressStr))
 
 		// Obtain the resolver for this name
 		resolver, err := ens.ResolverContract(client, ensDomain)
 		cli.ErrCheck(err, quiet, "No resolver for that name")
 
 		opts, err := generateTxOpts(owner)
-		cli.ErrCheck(err, quiet, "failed to generate transaction options")
+		cli.ErrCheck(err, quiet, "Failed to generate transaction options")
 		signedTx, err := resolver.SetAddr(opts, ens.NameHash(ensDomain), address)
-		cli.ErrCheck(err, quiet, "failed to send transaction")
+		cli.ErrCheck(err, quiet, "Failed to send transaction")
 
 		setupLogging()
 		log.WithFields(log.Fields{

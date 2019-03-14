@@ -34,7 +34,7 @@ var ensNameSetCmd = &cobra.Command{
 
     ethereal ens name set --domain=enstest.eth --address=0x1234...5678 --passphrase="my secret passphrase"
 
-The keystore for the account that owns the name must be local (i.e. listed with 'get accounts list') and unlockable with the supplied passphrase.
+The keystore for the address name must be local (i.e. listed with 'get accounts list') and unlockable with the supplied passphrase.
 
 In quiet mode this will return 0 if the transaction to set the name is sent successfully, otherwise 1.`,
 	Run: func(cmd *cobra.Command, args []string) {
@@ -42,19 +42,19 @@ In quiet mode this will return 0 if the transaction to set the name is sent succ
 
 		cli.Assert(ensNameSetAddress != "", quiet, "--address is required")
 		address, err := ens.Resolve(client, ensNameSetAddress)
-		cli.ErrCheck(err, quiet, "Failed to obtain address to set name")
+		cli.ErrCheck(err, quiet, "Failed to obtain address to set name; to clear the name use \"ens name clear\"")
 
 		cli.Assert(ensNameSetDomain != "", quiet, "--domain is required")
 
 		// Obtain the reverse registrar
 		registrar, err := ens.ReverseRegistrarContract(client)
-		cli.ErrCheck(err, quiet, "failed to obtain reverse registrar")
+		cli.ErrCheck(err, quiet, "Failed to obtain reverse registrar")
 
 		opts, err := generateTxOpts(address)
-		cli.ErrCheck(err, quiet, "failed to generate transaction options")
+		cli.ErrCheck(err, quiet, "Failed to generate transaction options")
 		ensNameSetDomain = ens.Normalize(ensNameSetDomain)
 		signedTx, err := registrar.SetName(opts, ensNameSetDomain)
-		cli.ErrCheck(err, quiet, "failed to send transaction")
+		cli.ErrCheck(err, quiet, "Failed to send transaction")
 
 		setupLogging()
 		log.WithFields(log.Fields{
