@@ -54,7 +54,7 @@ This will return an exit status of 0 if the transaction is successfully submitte
 		cli.ErrCheck(err, quiet, "Failed to obtain name hash of ENS domain")
 		outputIf(verbose, fmt.Sprintf("ENS domain hash is 0x%x", domainHash))
 
-		cli.Assert(dnsZonehashSetZonehashStr != "", quiet, "--zonehash is required")
+		cli.Assert(dnsZonehashSetZonehashStr != "", quiet, "--zonehash is required; if you are trying to clear an existing zone use \"dns zonehash clear\"")
 		data, err := ens.StringToContenthash(dnsZonehashSetZonehashStr)
 		cli.ErrCheck(err, quiet, "Invalid zone")
 		outputIf(verbose, fmt.Sprintf("Zonehash is %#x", data))
