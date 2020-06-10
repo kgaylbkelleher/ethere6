@@ -33824,6 +33824,7 @@ func InitFunctionMap() {
 	AddFunctionSignature("_Deposit(bytes32,uint256,uint256)")
 	AddFunctionSignature("deposit(bytes32,uint256,uint256,address,uint256)")
 	AddFunctionSignature("deposit(bytes,bytes,bytes)")
+	AddFunctionSignature("deposit(bytes,bytes,bytes,bytes32)")
 	AddFunctionSignature("depositCancel(uint256,uint256)")
 	AddFunctionSignature("depositCell(address,uint256)")
 	AddFunctionSignature("depositCharge()")
