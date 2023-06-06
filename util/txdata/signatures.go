@@ -815710,7 +815710,7 @@ var sigs = []string{
 	"zzzwithdrawETHFromWETH(uint256)",
 }
 
-// InitFunctionMap initialises the function (and event) map with known signatures
+// InitFunctionMap initialises the function (and event) map with known signatures.
 func InitFunctionMap() {
 	functions = make(map[[4]byte]function)
 	events = make(map[[32]byte]function)
@@ -815719,6 +815719,6 @@ func InitFunctionMap() {
 		AddFunctionSignature(f)
 	}
 
-	// Also add events
+	// Also add events.
 	initEventMap()
 }
