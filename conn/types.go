@@ -17,6 +17,7 @@ import (
 	"math/big"
 
 	"github.com/ethereum/go-ethereum/common"
+	"github.com/ethereum/go-ethereum/core/types"
 )
 
 // TransactionData contains data to build a transaction.
@@ -33,4 +34,6 @@ type TransactionData struct {
 
 	MaxFeePerGas         *big.Int
 	MaxPriorityFeePerGas *big.Int
+
+	AccessList types.AccessList
 }
